@@ -332,8 +332,8 @@
     </nav>
   </header>
 
-  <!-- Voice Status Toast Banner (bottom-left so it doesn't overlap AI chatbot on bottom-right) -->
-  <div id="voiceBanner" class="hidden fixed bottom-5 left-5 z-50 max-w-sm bg-gray-900 text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-govSaffron no-print">
+  <!-- Voice Status Toast Banner (top-left so it never conflicts with AI chatbot on bottom-right) -->
+  <div id="voiceBanner" class="hidden fixed top-3 left-3 right-3 sm:right-auto sm:w-[360px] z-[70] bg-gray-900 text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-govSaffron no-print">
     <div class="flex items-start gap-3">
       <div class="flex-1 text-sm">
         <div id="voiceBannerTitle" class="font-bold text-govSaffron">Voice Narration</div>
@@ -790,8 +790,8 @@
     </div>
   </div>
 
-  <!-- Screen-Aware AI Assistant Chatbot Widget (Kannada Primary) -->
-  <div id="aiChatbotContainer" class="fixed bottom-5 right-5 z-[60] no-print">
+  <!-- Screen-Aware AI Assistant Chatbot Widget (bottom-right, separate from top-left Voice Banner) -->
+  <div id="aiChatbotContainer" class="fixed bottom-4 right-4 z-[60] no-print">
     <!-- Floating Toggle Button -->
     <button
       type="button"
@@ -805,7 +805,7 @@
     </button>
 
     <!-- Chat Drawer -->
-    <div id="aiChatDrawer" class="hidden w-[360px] max-w-[92vw] h-[520px] max-h-[80vh] bg-white border-2 border-govNavy rounded-xl shadow-2xl flex flex-col overflow-hidden hc-card">
+    <div id="aiChatDrawer" class="hidden w-[360px] max-w-[92vw] h-[500px] max-h-[calc(100vh-180px)] bg-white border-2 border-govNavy rounded-xl shadow-2xl flex flex-col overflow-hidden hc-card">
       <!-- Chat Header -->
       <div class="bg-govNavy text-white px-4 py-3 flex items-center justify-between gap-2">
         <div>
