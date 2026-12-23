@@ -816,13 +816,31 @@
           <div class="text-[11px] text-blue-100" data-i18n="aiSubtitle">ನಿಮ್ಮ ಪರದೆಯನ್ನು ನೋಡಿ ಹಂತ ಹಂತವಾಗಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ</div>
         </div>
         <div class="flex items-center gap-1">
+          <button type="button" id="aiKannadaLockBtn" onclick="toggleAiKannadaVoice()" class="px-1.5 py-1 rounded text-[11px] font-bold bg-govGreen text-white" title="Voice Assistant speaks in Kannada">
+            🗣️ KN
+          </button>
           <button type="button" id="aiVoicePersonaBtn" onclick="toggleVoiceGender()" class="px-2 py-1 rounded text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white" title="Switch Human Voice (Sapna / Gagan)">
-            👩 Sapna
+            👩 ಸಪ್ನಾ
           </button>
           <button type="button" id="aiAutoSpeakBtn" onclick="toggleAiAutoSpeak()" class="px-2 py-1 rounded text-[11px] font-bold bg-govSaffron text-gray-900" title="Toggle Auto Voice Reply">
             🔊 ON
           </button>
+          <button type="button" onclick="toggleSarvamKeyPanel()" class="p-1 rounded hover:bg-white/20 text-white text-xs" title="Indian Language Model Settings (Sarvam AI)">⚙️</button>
           <button type="button" onclick="toggleChatbot(false)" class="p-1 rounded hover:bg-white/20 text-white" aria-label="Close AI Assistant">✕</button>
+        </div>
+      </div>
+
+      <!-- Indian Language Model Badge & Optional Sarvam Key Panel -->
+      <div class="bg-[#0F2F6B] text-blue-100 px-3 py-1 text-[10px] font-bold flex items-center justify-between">
+        <span id="aiModelEngineBadge">🇮🇳 Indic AI (indic-tfidf-kn · ಕನ್ನಡ ಧ್ವನಿ)</span>
+        <span id="aiTtsEngineBadge">🎙️ Neural KN</span>
+      </div>
+      <div id="sarvamKeyPanel" class="hidden bg-amber-50 border-b border-amber-200 px-3 py-2 text-[11px] space-y-1.5">
+        <div class="font-bold text-amber-900">Sarvam AI Indian LLM Key (Optional — sarvam-105b + Bulbul Kannada)</div>
+        <div class="flex gap-1.5">
+          <input id="sarvamKeyInput" type="password" placeholder="Paste Sarvam API key..." class="flex-1 px-2 py-1 rounded border border-amber-300 text-xs bg-white text-gray-900" />
+          <button type="button" onclick="saveSarvamKey()" class="px-2.5 py-1 rounded bg-govNavy text-white font-bold text-xs">Save</button>
+          <button type="button" onclick="clearSarvamKey()" class="px-2 py-1 rounded border border-gray-300 bg-white text-gray-700 font-bold text-xs">Clear</button>
         </div>
       </div>
 
@@ -956,11 +974,14 @@
     let activeModalSchemeId = null;
     let activeGuidedStepIdx = 0;
     let aiAutoSpeak = true;
+    let aiAlwaysKannada = true;
     let aiChatOpen = false;
     let aiChatInitialized = false;
+    let aiChatHistory = [];
     let activeRecognition = null;
     let voiceGender = 'female';
     let neuralTtsAvailable = false;
+    let indicChatBackendAvailable = false;
     let currentAudio = null;
     let currentAudioUrl = null;
     let ttsAbortController = null;
@@ -1766,20 +1787,73 @@
       return null;
     }
 
+    function getSarvamApiKey() {
+      return (localStorage.getItem('grama_sarvam_key') || '').trim();
+    }
+
+    function toggleSarvamKeyPanel() {
+      const p = document.getElementById('sarvamKeyPanel');
+      if (!p) return;
+      p.classList.toggle('hidden');
+      const inp = document.getElementById('sarvamKeyInput');
+      if (inp && !p.classList.contains('hidden')) inp.value = getSarvamApiKey();
+    }
+
+    function saveSarvamKey() {
+      const inp = document.getElementById('sarvamKeyInput');
+      const val = (inp ? inp.value : '').trim();
+      if (val) localStorage.setItem('grama_sarvam_key', val);
+      else localStorage.removeItem('grama_sarvam_key');
+      document.getElementById('sarvamKeyPanel').classList.add('hidden');
+      checkNeuralTtsHealth();
+    }
+
+    function clearSarvamKey() {
+      localStorage.removeItem('grama_sarvam_key');
+      const inp = document.getElementById('sarvamKeyInput');
+      if (inp) inp.value = '';
+      checkNeuralTtsHealth();
+    }
+
+    function updateAiEngineBadges(data) {
+      const llmEl = document.getElementById('aiModelEngineBadge');
+      const ttsEl = document.getElementById('aiTtsEngineBadge');
+      if (!llmEl || !ttsEl) return;
+      if (data && data.sarvam_configured) {
+        llmEl.textContent = '🇮🇳 Sarvam AI (sarvam-105b)';
+        ttsEl.textContent = '🎙️ Bulbul Kannada';
+      } else if (data && data.ok) {
+        llmEl.textContent = `🇮🇳 Indic AI (${data.llm_model || 'indic-tfidf-kn'})`;
+        ttsEl.textContent = '🎙️ Sapna/Gagan KN';
+      } else {
+        llmEl.textContent = '🇮🇳 Client Indic Assistant';
+        ttsEl.textContent = '🎙️ Browser Voice';
+      }
+    }
+
     async function checkNeuralTtsHealth() {
       const base = getTtsEndpointBase();
       if (base === null || !location.protocol.startsWith('http')) {
         neuralTtsAvailable = false;
+        indicChatBackendAvailable = false;
+        updateAiEngineBadges(null);
         return false;
       }
       try {
-        const res = await fetch(`${base}/api/tts/health`, { cache: 'no-store' });
+        const headers = {};
+        const key = getSarvamApiKey();
+        if (key) headers['X-Sarvam-Key'] = key;
+        const res = await fetch(`${base}/api/ai/health`, { cache: 'no-store', headers });
         if (!res.ok) return false;
         const data = await res.json();
         neuralTtsAvailable = !!data.ok;
+        indicChatBackendAvailable = !!data.schemes_loaded;
+        updateAiEngineBadges(data);
         return neuralTtsAvailable;
       } catch {
         neuralTtsAvailable = false;
+        indicChatBackendAvailable = false;
+        updateAiEngineBadges(null);
         return false;
       }
     }
@@ -1927,9 +2001,13 @@
           pauseBtn.classList.remove('hidden');
           pauseBtn.textContent = 'Pause';
 
+          const ttsHeaders = { 'Content-Type': 'application/json' };
+          const sarvamKey = getSarvamApiKey();
+          if (sarvamKey) ttsHeaders['X-Sarvam-Key'] = sarvamKey;
+
           const res = await fetch(`${ttsBase}/api/tts`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: ttsHeaders,
             body: JSON.stringify({
               text: spokenText,
               lang: preferredLang,
@@ -1941,6 +2019,7 @@
 
           if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
           neuralTtsAvailable = true;
+          const voiceHeader = res.headers.get('X-Neural-Voice') || '';
           const blob = await res.blob();
           const url = URL.createObjectURL(blob);
           currentAudioUrl = url;
@@ -1950,7 +2029,11 @@
             stopVoice();
           };
           bText.textContent =
-            preferredLang === 'kn' ? '🎙️ ನೈಜ ಮಾನವ ಧ್ವನಿ (Neural Voice)' : '🎙️ Natural Human Neural Voice';
+            voiceHeader && voiceHeader.startsWith('Sarvam')
+              ? `🎙️ ${voiceHeader} (Indian Neural Voice)`
+              : preferredLang === 'kn'
+              ? '🎙️ ನೈಜ ಮಾನವ ಧ್ವನಿ (Neural Voice)'
+              : '🎙️ Natural Human Neural Voice';
           await currentAudio.play();
           return;
         } catch (err) {
@@ -2696,6 +2779,21 @@
       }
     }
 
+    function getAiReplyLang() {
+      return aiAlwaysKannada ? 'kn' : currentLang;
+    }
+
+    function toggleAiKannadaVoice() {
+      aiAlwaysKannada = !aiAlwaysKannada;
+      const btn = document.getElementById('aiKannadaLockBtn');
+      if (btn) {
+        btn.textContent = aiAlwaysKannada ? '🗣️ KN' : '🗣️ UI';
+        btn.className = aiAlwaysKannada
+          ? 'px-1.5 py-1 rounded text-[11px] font-bold bg-govGreen text-white'
+          : 'px-1.5 py-1 rounded text-[11px] font-bold bg-white/15 text-white';
+      }
+    }
+
     function toggleAiAutoSpeak() {
       aiAutoSpeak = !aiAutoSpeak;
       const btn = document.getElementById('aiAutoSpeakBtn');
@@ -2703,6 +2801,9 @@
     }
 
     function appendAiMessage(sender, text, actionButtons = []) {
+      aiChatHistory.push({ sender, text });
+      if (aiChatHistory.length > 16) aiChatHistory.shift();
+
       const box = document.getElementById('aiChatMessages');
       const wrap = document.createElement('div');
       wrap.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
@@ -2718,6 +2819,7 @@
       p.textContent = text;
       bubble.appendChild(p);
 
+      const voiceLang = getAiReplyLang();
       if (sender === 'bot') {
         const footer = document.createElement('div');
         footer.className = 'flex flex-wrap items-center gap-1.5 pt-1 border-t border-gray-100';
@@ -2725,8 +2827,8 @@
         const speakBtn = document.createElement('button');
         speakBtn.type = 'button';
         speakBtn.className = 'px-2 py-0.5 rounded bg-govBlueSoft text-govNavy font-bold text-[11px] hover:bg-blue-100';
-        speakBtn.textContent = currentLang === 'kn' ? '🔊 ಕೇಳಿ' : '🔊 Listen';
-        speakBtn.onclick = () => speakText('Grama Mitra', text, currentLang);
+        speakBtn.textContent = voiceLang === 'kn' ? '🔊 ಕನ್ನಡ ಕೇಳಿ' : '🔊 Listen';
+        speakBtn.onclick = () => speakText('ಗ್ರಾಮ ಮಿತ್ರ', text, voiceLang);
         footer.appendChild(speakBtn);
 
         actionButtons.forEach((act) => {
@@ -2746,13 +2848,13 @@
       box.scrollTop = box.scrollHeight;
 
       if (sender === 'bot' && aiAutoSpeak) {
-        speakText('ಗ್ರಾಮ ಮಿತ್ರ', text, currentLang);
+        speakText('ಗ್ರಾಮ ಮಿತ್ರ', text, voiceLang);
       }
     }
 
     function askScreenAwareContinuation() {
       const ctx = getScreenContext();
-      const lang = currentLang;
+      const lang = getAiReplyLang();
 
       if (ctx.mode === 'modal' && ctx.scheme) {
         const s = ctx.scheme;
@@ -2864,7 +2966,7 @@
     }
 
     function showSchemeDocsInChat(s) {
-      const lang = currentLang;
+      const lang = getAiReplyLang();
       const list = s.docs[lang].map((d, i) => `${i + 1}. ${d}`).join('\n');
       const msg =
         lang === 'kn'
@@ -2936,14 +3038,110 @@
       });
     }
 
-    function sendAiChatMessage(overrideText) {
+    async function sendAiChatMessage(overrideText) {
       const input = document.getElementById('aiChatInput');
       const raw = (typeof overrideText === 'string' ? overrideText : input.value).trim();
       if (!raw) return;
       if (typeof overrideText !== 'string') input.value = '';
 
       appendAiMessage('user', raw);
+
+      const base = getTtsEndpointBase();
+      if (base !== null && location.protocol.startsWith('http')) {
+        try {
+          const ctx = getScreenContext();
+          const payloadCtx = {
+            mode: ctx.mode,
+            tab: currentTab,
+            schemeId: ctx.scheme ? ctx.scheme.id : null,
+            schemeTitle: ctx.scheme ? ctx.scheme.title[getAiReplyLang()] : null,
+            stepIdx: ctx.stepIdx || 0,
+            totalSteps: ctx.totalSteps || 0,
+            wizardStep: wizardStep,
+          };
+          const headers = { 'Content-Type': 'application/json' };
+          const key = getSarvamApiKey();
+          if (key) headers['X-Sarvam-Key'] = key;
+
+          const res = await fetch(`${base}/api/chat`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              message: raw,
+              lang: getAiReplyLang(),
+              screenContext: payloadCtx,
+              history: aiChatHistory.slice(-6),
+            }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            applyIndicModelResponse(data);
+            return;
+          }
+        } catch {
+          // Fall back smoothly to local client matcher
+        }
+      }
+
       processAiUserIntent(raw);
+    }
+
+    function applyIndicModelResponse(data) {
+      const lang = getAiReplyLang();
+      const action = data.action || 'none';
+      const schemeId = data.schemeId;
+      const buttons = [];
+
+      if (data.engine === 'sarvam-ai') {
+        updateAiEngineBadges({ ok: true, sarvam_configured: true });
+      } else if (data.model) {
+        updateAiEngineBadges({ ok: true, sarvam_configured: false, llm_model: data.model });
+      }
+
+      if (action === 'open_scheme' && schemeId) {
+        const s = SCHEMES.find((x) => x.id === schemeId);
+        if (s) {
+          openSchemeModal(s.id);
+          buttons.push({ label: lang === 'kn' ? 'ಹಂತ 1 ಮಾರ್ಗದರ್ಶನ' : 'Guide Step 1', onClick: () => askScreenAwareContinuation() });
+          buttons.push({ label: lang === 'kn' ? '📄 ದಾಖಲೆಗಳು' : '📄 Documents', onClick: () => showSchemeDocsInChat(s) });
+        }
+      } else if (action === 'next_step') {
+        if (activeModalSchemeId) {
+          const s = SCHEMES.find((x) => x.id === activeModalSchemeId);
+          if (s && activeGuidedStepIdx < s.steps[currentLang].length - 1) {
+            focusModalStep(activeGuidedStepIdx + 1);
+          }
+        } else if (currentTab === 'eligibility') {
+          wizardNext();
+        }
+      } else if (action === 'show_docs' && (schemeId || activeModalSchemeId)) {
+        const s = SCHEMES.find((x) => x.id === (schemeId || activeModalSchemeId));
+        if (s) {
+          showSchemeDocsInChat(s);
+          return;
+        }
+      } else if (action === 'show_portal' && (schemeId || activeModalSchemeId)) {
+        const s = SCHEMES.find((x) => x.id === (schemeId || activeModalSchemeId));
+        if (s) {
+          const safeUrl = getSafeOfficialUrl(s.url);
+          buttons.push({
+            label: lang === 'kn' ? '🔒 ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ' : '🔒 Open Portal',
+            onClick: () => window.open(safeUrl, '_blank', 'noopener,noreferrer'),
+          });
+        }
+      } else if (action === 'open_eligibility') {
+        switchTab('eligibility');
+      } else if (action === 'open_help') {
+        switchTab('help');
+      } else if (action === 'filter_karnataka') {
+        switchTab('explore');
+        setLevelFilter('karnataka');
+      } else if (action === 'filter_central') {
+        switchTab('explore');
+        setLevelFilter('central');
+      }
+
+      appendAiMessage('bot', data.reply || '', buttons);
     }
 
     function processAiUserIntent(raw) {
