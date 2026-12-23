@@ -239,16 +239,16 @@
   </a>
 
   <!-- Top Utility Accessibility & Language Bar -->
-  <div class="bg-[#1F2937] text-white text-xs sm:text-sm py-2 px-4 no-print">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
+  <div class="bg-[#1F2937] text-white text-xs sm:text-sm py-1.5 sm:py-2 px-3 sm:px-4 no-print">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="hidden sm:flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-govSaffron" aria-hidden="true"></span>
         <span data-i18n="topLabel" class="font-medium tracking-wide">
           ಕರ್ನಾಟಕ ಸರ್ಕಾರ ಮತ್ತು ಭಾರತ ಸರ್ಕಾರ | ಸಮುದಾಯ ಡಿಜಿಟಲ್ ಉಪಕ್ರಮ
         </span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2 sm:gap-3">
         <!-- Font size toggles -->
         <div class="flex items-center border border-gray-500 rounded overflow-hidden" role="group" aria-label="Text size controls">
           <button type="button" onclick="setFontScale(0.9)" class="px-2 py-0.5 hover:bg-gray-700 font-semibold" title="Decrease font size">A-</button>
@@ -261,18 +261,18 @@
           type="button"
           id="contrastToggleBtn"
           onclick="toggleHighContrast()"
-          class="px-2.5 py-0.5 rounded border border-gray-500 hover:bg-gray-700 flex items-center gap-1 font-medium"
+          class="px-2 py-0.5 rounded border border-gray-500 hover:bg-gray-700 flex items-center gap-1 font-medium"
           title="Toggle high contrast"
         >
-          <span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"></span>
           <span data-i18n="contrastBtn">ಕಾಂಟ್ರಾಸ್ಟ್</span>
         </button>
 
         <!-- Language Switcher -->
         <div class="flex items-center bg-gray-800 rounded p-0.5 border border-gray-600" role="group" aria-label="Language switcher">
-          <button type="button" data-lang-btn="kn" onclick="switchLanguage('kn')" class="lang-btn px-2.5 py-0.5 rounded text-xs font-bold transition">ಕನ್ನಡ</button>
-          <button type="button" data-lang-btn="en" onclick="switchLanguage('en')" class="lang-btn px-2.5 py-0.5 rounded text-xs font-bold transition">English</button>
-          <button type="button" data-lang-btn="hi" onclick="switchLanguage('hi')" class="lang-btn px-2.5 py-0.5 rounded text-xs font-bold transition">हिन्दी</button>
+          <button type="button" data-lang-btn="kn" onclick="switchLanguage('kn')" class="lang-btn px-2 sm:px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold transition">ಕನ್ನಡ</button>
+          <button type="button" data-lang-btn="en" onclick="switchLanguage('en')" class="lang-btn px-2 sm:px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold transition">English</button>
+          <button type="button" data-lang-btn="hi" onclick="switchLanguage('hi')" class="lang-btn px-2 sm:px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold transition">हिन्दी</button>
         </div>
       </div>
     </div>
@@ -280,10 +280,10 @@
 
   <!-- Official Navy & White Brand Header -->
   <header class="bg-white border-b-2 border-govNavy shadow-sm hc-card no-print">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
         <!-- Custom SVG Civic Pillar & Wheat Sheaf Emblem -->
-        <svg class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Grama Sahaya Emblem">
+        <svg class="w-11 h-11 sm:w-16 sm:h-16 flex-shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Grama Sahaya Emblem">
           <circle cx="40" cy="40" r="37" fill="#EEF4FC" stroke="#0B3D91" stroke-width="3" />
           <circle cx="40" cy="40" r="31" stroke="#FF9933" stroke-width="1.5" stroke-dasharray="4 3" />
           <rect x="26" y="54" width="28" height="6" rx="2" fill="#0B3D91" />
@@ -297,17 +297,23 @@
           <circle cx="40" cy="23" r="2.2" fill="#FF9933" />
         </svg>
 
-        <div class="text-center sm:text-left">
-          <h1 class="text-xl sm:text-2xl font-extrabold text-govNavy tracking-tight leading-tight hc-text" data-i18n="brandTitle">
+        <div class="text-left min-w-0">
+          <h1 class="text-base sm:text-2xl font-extrabold text-govNavy tracking-tight leading-tight truncate hc-text" data-i18n="brandTitle">
             ಗ್ರಾಮ ಸಹಾಯ (GRAMA SAHAYA)
           </h1>
-          <p class="text-xs sm:text-sm font-semibold text-gray-600 mt-0.5 hc-text" data-i18n="tagline">
+          <p class="text-[11px] sm:text-sm font-semibold text-gray-600 mt-0.5 truncate hc-text" data-i18n="tagline">
             ನಿಮ್ಮ ಹಕ್ಕು, ನಿಮ್ಮ ಯೋಜನೆ, ನಿಮ್ಮ ಪ್ರಗತಿ.
           </p>
         </div>
       </div>
 
-      <!-- Quick Helpline Pill with Kannada Voice -->
+      <!-- Mobile Quick Helpline Audio Button -->
+      <button type="button" onclick="speakHelplineAll()" class="md:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-govBlueSoft border border-blue-200 text-govNavy text-xs font-extrabold flex-shrink-0 hc-card" title="Listen to Helpline">
+        <span>🔊</span>
+        <span>1902</span>
+      </button>
+
+      <!-- Desktop Quick Helpline Pill with Kannada Voice -->
       <div class="hidden md:flex items-center gap-3 bg-govBlueSoft border border-blue-200 px-4 py-2 rounded-md hc-card">
         <div class="text-right">
           <div class="text-[11px] font-bold uppercase text-govNavy hc-text" data-i18n="helplineLabel">ಸಹಾಯವಾಣಿ (Helpline)</div>
@@ -321,42 +327,42 @@
       </div>
     </div>
 
-    <!-- Horizontal Navigation Bar -->
+    <!-- Horizontal Navigation Bar (4 equal columns on mobile, flex on desktop) -->
     <nav class="bg-govNavy text-white border-t border-blue-900" aria-label="Primary navigation">
-      <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto no-scrollbar">
-        <button onclick="switchTab('home')" data-nav="home" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
-        <button onclick="switchTab('explore')" data-nav="explore" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
-        <button onclick="switchTab('eligibility')" data-nav="eligibility" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
-        <button onclick="switchTab('help')" data-nav="help" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
+      <div class="max-w-7xl mx-auto px-1 sm:px-4 grid grid-cols-4 sm:flex">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn text-center px-1 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition truncate"></button>
+        <button onclick="switchTab('explore')" data-nav="explore" class="nav-btn text-center px-1 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition truncate"></button>
+        <button onclick="switchTab('eligibility')" data-nav="eligibility" class="nav-btn text-center px-1 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition truncate"></button>
+        <button onclick="switchTab('help')" data-nav="help" class="nav-btn text-center px-1 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition truncate"></button>
       </div>
     </nav>
   </header>
 
-  <!-- Voice Status Toast Banner (top-left so it never conflicts with AI chatbot on bottom-right) -->
-  <div id="voiceBanner" class="hidden fixed top-3 left-3 right-3 sm:right-auto sm:w-[360px] z-[70] bg-gray-900 text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-govSaffron no-print">
-    <div class="flex items-start gap-3">
-      <div class="flex-1 text-sm">
-        <div id="voiceBannerTitle" class="font-bold text-govSaffron">Voice Narration</div>
-        <div id="voiceBannerText" class="text-xs text-gray-200 mt-0.5"></div>
-        <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
-          <label for="voiceRateSelect" class="text-gray-300 font-semibold" data-i18n="rateLabel">ವೇಗ:</label>
-          <select id="voiceRateSelect" onchange="setVoiceRate(this.value)" class="bg-gray-800 text-white border border-gray-600 rounded px-1.5 py-0.5">
-            <option value="0.8">0.8x</option>
-            <option value="0.92" selected>0.92x</option>
-            <option value="1.0">1.0x</option>
-            <option value="1.15">1.15x</option>
-          </select>
-          <label for="voiceGenderSelect" class="text-gray-300 font-semibold ml-1" data-i18n="voiceLabel">ಧ್ವನಿ:</label>
-          <select id="voiceGenderSelect" onchange="setVoiceGender(this.value)" class="bg-gray-800 text-white border border-gray-600 rounded px-1.5 py-0.5">
-            <option value="female" selected>Sapna / Neerja (👩)</option>
-            <option value="male">Gagan / Prabhat (👨)</option>
-          </select>
-        </div>
+  <!-- Voice Status Mini-Bar (compact above FAB on mobile when drawer is closed; bottom-left on PC) -->
+  <div id="voiceBanner" class="hidden fixed bottom-[74px] left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-[360px] z-[55] bg-gray-900 text-white px-3.5 py-2.5 rounded-xl shadow-xl border-l-4 border-govSaffron no-print">
+    <div class="flex items-center justify-between gap-2">
+      <div class="min-w-0 flex-1">
+        <div id="voiceBannerTitle" class="font-bold text-xs text-govSaffron truncate">Voice Narration</div>
+        <div id="voiceBannerText" class="text-[11px] text-gray-200 truncate"></div>
       </div>
-      <div class="flex items-center gap-1">
-        <button type="button" onclick="pauseOrResumeVoice()" class="px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 rounded font-bold" id="voicePauseBtn">Pause</button>
-        <button type="button" onclick="stopVoice()" class="px-2 py-1 text-xs bg-red-600 hover:bg-red-700 rounded font-bold">Stop</button>
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button type="button" onclick="pauseOrResumeVoice()" class="px-2 py-1 text-[11px] bg-gray-700 hover:bg-gray-600 rounded font-bold" id="voicePauseBtn">Pause</button>
+        <button type="button" onclick="stopVoice()" class="px-2 py-1 text-[11px] bg-red-600 hover:bg-red-700 rounded font-bold">Stop</button>
       </div>
+    </div>
+    <div class="mt-1.5 flex items-center gap-2 text-[11px]">
+      <label for="voiceRateSelect" class="text-gray-300 font-semibold" data-i18n="rateLabel">ವೇಗ:</label>
+      <select id="voiceRateSelect" onchange="setVoiceRate(this.value)" class="bg-gray-800 text-white border border-gray-600 rounded px-1.5 py-0.5">
+        <option value="0.8">0.8x</option>
+        <option value="0.92" selected>0.92x</option>
+        <option value="1.0">1.0x</option>
+        <option value="1.15">1.15x</option>
+      </select>
+      <label for="voiceGenderSelect" class="text-gray-300 font-semibold ml-1" data-i18n="voiceLabel">ಧ್ವನಿ:</label>
+      <select id="voiceGenderSelect" onchange="setVoiceGender(this.value)" class="bg-gray-800 text-white border border-gray-600 rounded px-1.5 py-0.5">
+        <option value="female" selected>Sapna / Neerja (👩)</option>
+        <option value="male">Gagan / Prabhat (👨)</option>
+      </select>
     </div>
   </div>
 
@@ -367,7 +373,7 @@
     <section id="view-home" class="view-section">
       <!-- Official Hero Banner -->
       <div class="bg-gradient-to-br from-govNavy via-govNavyDark to-[#062052] text-white border-b-4 border-govSaffron">
-        <div class="max-w-7xl mx-auto px-4 py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 py-7 sm:py-14">
           <div class="max-w-3xl">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-xs font-bold tracking-wide mb-4">
               <span class="w-2 h-2 rounded-full bg-govSaffron" aria-hidden="true"></span>
@@ -417,11 +423,11 @@
             <div id="heroVoiceStatus" class="hidden mt-2 text-xs font-bold text-yellow-300"></div>
 
             <!-- Strong CTAs -->
-            <div class="mt-6 flex flex-wrap gap-3">
+            <div class="mt-5 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onclick="switchTab('eligibility')"
-                class="px-6 py-3 rounded-md bg-white text-govNavy hover:bg-blue-50 font-extrabold text-sm shadow transition"
+                class="px-3 sm:px-6 py-2.5 sm:py-3 rounded-md bg-white text-govNavy hover:bg-blue-50 font-extrabold text-xs sm:text-sm shadow transition"
                 data-i18n="ctaEligibility"
               >
                 ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ →
@@ -429,7 +435,7 @@
               <button
                 type="button"
                 onclick="switchTab('explore')"
-                class="px-6 py-3 rounded-md bg-transparent border-2 border-white text-white hover:bg-white/10 font-bold text-sm transition"
+                class="px-3 sm:px-6 py-2.5 sm:py-3 rounded-md bg-transparent border-2 border-white text-white hover:bg-white/10 font-bold text-xs sm:text-sm transition"
                 data-i18n="ctaExplore"
               >
                 ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ
@@ -437,7 +443,7 @@
               <button
                 type="button"
                 onclick="toggleChatbot(true)"
-                class="px-5 py-3 rounded-md bg-govSaffron text-gray-900 hover:bg-orange-400 font-extrabold text-sm shadow transition flex items-center gap-2"
+                class="col-span-2 sm:col-auto px-4 sm:px-5 py-2.5 sm:py-3 rounded-md bg-govSaffron text-gray-900 hover:bg-orange-400 font-extrabold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2"
               >
                 <span>🤖</span>
                 <span data-i18n="ctaAssistant">ಕನ್ನಡ AI ಸಹಾಯಕ</span>
@@ -689,9 +695,9 @@
     </div>
   </footer>
 
-  <!-- Scheme Detail Modal -->
-  <div id="schemeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeSchemeModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white rounded-lg shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden hc-card">
+  <!-- Scheme Detail Modal (full-height sheet on mobile, centered dialog on PC) -->
+  <div id="schemeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeSchemeModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-0 sm:p-6">
+    <div class="bg-white rounded-none sm:rounded-lg shadow-2xl max-w-3xl w-full h-full sm:h-auto sm:max-h-[90vh] flex flex-col overflow-hidden hc-card">
       <!-- Modal Header -->
       <div class="bg-govNavy text-white px-5 py-4 flex items-start justify-between gap-3 no-print">
         <div class="flex items-start gap-2.5 min-w-0">
@@ -790,14 +796,14 @@
     </div>
   </div>
 
-  <!-- Screen-Aware AI Assistant Chatbot Widget (bottom-right, separate from top-left Voice Banner) -->
-  <div id="aiChatbotContainer" class="fixed bottom-4 right-4 z-[60] no-print">
+  <!-- Screen-Aware AI Assistant Chatbot Widget (full bottom sheet on mobile, bottom-right card on PC) -->
+  <div id="aiChatbotContainer" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60] no-print">
     <!-- Floating Toggle Button -->
     <button
       type="button"
       id="aiChatToggleBtn"
       onclick="toggleChatbot()"
-      class="flex items-center gap-2 px-4 py-3 rounded-full bg-govNavy hover:bg-govNavyDark text-white shadow-2xl border-2 border-govSaffron font-extrabold text-sm transition"
+      class="flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-govNavy hover:bg-govNavyDark text-white shadow-2xl border-2 border-govSaffron font-extrabold text-xs sm:text-sm transition"
       aria-label="Open Kannada AI Assistant"
     >
       <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
@@ -805,7 +811,7 @@
     </button>
 
     <!-- Chat Drawer -->
-    <div id="aiChatDrawer" class="hidden w-[360px] max-w-[92vw] h-[500px] max-h-[calc(100vh-180px)] bg-white border-2 border-govNavy rounded-xl shadow-2xl flex flex-col overflow-hidden hc-card">
+    <div id="aiChatDrawer" class="hidden fixed inset-x-0 bottom-0 top-12 sm:static sm:w-[370px] sm:h-[520px] sm:max-h-[82vh] bg-white border-t-2 sm:border-2 border-govNavy rounded-t-2xl sm:rounded-xl shadow-2xl flex flex-col overflow-hidden hc-card">
       <!-- Chat Header -->
       <div class="bg-govNavy text-white px-4 py-3 flex items-center justify-between gap-2">
         <div>
@@ -850,6 +856,15 @@
         <button type="button" onclick="askScreenAwareContinuation()" class="px-2 py-0.5 rounded bg-white border border-govNavy text-govNavy hover:bg-blue-50 flex-shrink-0" data-i18n="aiSyncBtn">
           ಪರದೆ ಪರಿಶೀಲಿಸಿ
         </button>
+      </div>
+
+      <!-- Integrated Mobile Voice Player Strip (prevents any separate floating voice bar conflict on mobile) -->
+      <div id="aiInlineVoiceBar" class="hidden sm:hidden bg-gray-900 text-white px-3 py-1.5 flex items-center justify-between gap-2 text-[11px] border-b border-gray-700">
+        <span id="aiInlineVoiceText" class="truncate font-semibold text-govSaffron">🎙️ ಧ್ವನಿ ಪ್ಲೇ ಆಗುತ್ತಿದೆ...</span>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" id="aiInlinePauseBtn" onclick="pauseOrResumeVoice()" class="px-2 py-0.5 rounded bg-gray-700 font-bold">Pause</button>
+          <button type="button" onclick="stopVoice()" class="px-2 py-0.5 rounded bg-red-600 font-bold">Stop</button>
+        </div>
       </div>
 
       <!-- Messages List -->
@@ -1936,30 +1951,69 @@
       });
     }
 
-    async function speakWithBrowserFallback(title, spokenText, preferredLang) {
+    let voiceActive = false;
+
+    function syncVoiceUiLayout() {
       const banner = document.getElementById('voiceBanner');
+      const inlineBar = document.getElementById('aiInlineVoiceBar');
+      const isMobile = window.innerWidth < 640;
+      const fab = document.getElementById('aiChatToggleBtn');
+
+      if (!voiceActive) {
+        if (banner) banner.classList.add('hidden');
+        if (inlineBar) inlineBar.classList.add('hidden');
+      } else if (isMobile && aiChatOpen) {
+        if (banner) banner.classList.add('hidden');
+        if (inlineBar) inlineBar.classList.remove('hidden');
+      } else {
+        if (banner) banner.classList.remove('hidden');
+        if (inlineBar) inlineBar.classList.add('hidden');
+      }
+
+      if (fab) {
+        if (aiChatOpen || (isMobile && activeModalSchemeId)) {
+          fab.classList.add('hidden');
+        } else {
+          fab.classList.remove('hidden');
+        }
+      }
+    }
+
+    function setVoiceStatusText(titleText, subText) {
       const bTitle = document.getElementById('voiceBannerTitle');
       const bText = document.getElementById('voiceBannerText');
+      const iText = document.getElementById('aiInlineVoiceText');
+      if (bTitle) bTitle.textContent = titleText;
+      if (bText) bText.textContent = subText;
+      if (iText) iText.textContent = `${titleText}${subText ? ' · ' + subText : ''}`;
+    }
 
+    function setPauseButtonsLabel(lbl, hidden = false) {
+      ['voicePauseBtn', 'aiInlinePauseBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = lbl;
+        if (hidden) el.classList.add('hidden');
+        else el.classList.remove('hidden');
+      });
+    }
+
+    async function speakWithBrowserFallback(title, spokenText, preferredLang) {
       if (!('speechSynthesis' in window)) {
-        bTitle.textContent = title;
-        bText.textContent = I18N[preferredLang].noVoiceMsg;
+        setVoiceStatusText(title, I18N[preferredLang].noVoiceMsg);
         return;
       }
 
       await waitForSpeechVoices();
       const voice = pickStrictNativeVoice(preferredLang);
       if (!voice) {
-        bTitle.textContent = title;
-        bText.textContent = I18N[preferredLang].noVoiceMsg;
-        document.getElementById('voicePauseBtn').classList.add('hidden');
+        setVoiceStatusText(title, I18N[preferredLang].noVoiceMsg);
+        setPauseButtonsLabel('Pause', true);
         return;
       }
 
-      document.getElementById('voicePauseBtn').classList.remove('hidden');
-      document.getElementById('voicePauseBtn').textContent = 'Pause';
-      bTitle.textContent = `${title} (${voice.lang})`;
-      bText.textContent = voice.name;
+      setPauseButtonsLabel('Pause', false);
+      setVoiceStatusText(`${title} (${voice.lang})`, voice.name);
 
       // Chunk by sentence for smoother prosody and natural pauses
       const chunks = spokenText.split(/(?<=[.!?।])\s+/).filter(Boolean);
@@ -1971,7 +2025,10 @@
         utter.rate = currentVoiceRate;
         utter.pitch = 1.03;
         if (idx === list.length - 1) {
-          utter.onend = () => banner.classList.add('hidden');
+          utter.onend = () => {
+            voiceActive = false;
+            syncVoiceUiLayout();
+          };
         }
         window.speechSynthesis.speak(utter);
       });
@@ -1979,27 +2036,24 @@
 
     async function speakText(title, text, preferredLang = currentLang) {
       stopVoice();
-      const banner = document.getElementById('voiceBanner');
-      const bTitle = document.getElementById('voiceBannerTitle');
-      const bText = document.getElementById('voiceBannerText');
-      const pauseBtn = document.getElementById('voicePauseBtn');
-      banner.classList.remove('hidden');
+      voiceActive = true;
+      syncVoiceUiLayout();
 
       const cleanBody = humanizeSpeechText(text, preferredLang);
       const cleanTitle = humanizeSpeechText(title, preferredLang);
       const spokenText = cleanTitle ? `${cleanTitle}. ${cleanBody}` : cleanBody;
 
-      // Try realistic Microsoft Neural Voice when local /api/tts or configured endpoint is available
+      // Try realistic Microsoft/Sarvam Neural Voice when local /api/tts or configured endpoint is available
       const ttsBase = getTtsEndpointBase();
       if (ttsBase !== null && neuralTtsAvailable) {
         try {
           ttsAbortController = new AbortController();
           const label = (NEURAL_VOICE_LABELS[preferredLang] || NEURAL_VOICE_LABELS.kn)[voiceGender];
-          bTitle.textContent = `${title} · ${label}`;
-          bText.textContent =
-            preferredLang === 'kn' ? 'ನೈಜ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...' : 'Preparing natural human voice...';
-          pauseBtn.classList.remove('hidden');
-          pauseBtn.textContent = 'Pause';
+          setVoiceStatusText(
+            `${title} · ${label}`,
+            preferredLang === 'kn' ? 'ನೈಜ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...' : 'Preparing natural human voice...'
+          );
+          setPauseButtonsLabel('Pause', false);
 
           const ttsHeaders = { 'Content-Type': 'application/json' };
           const sarvamKey = getSarvamApiKey();
@@ -2024,16 +2078,15 @@
           const url = URL.createObjectURL(blob);
           currentAudioUrl = url;
           currentAudio = new Audio(url);
-          currentAudio.onended = () => {
-            banner.classList.add('hidden');
-            stopVoice();
-          };
-          bText.textContent =
+          currentAudio.onended = () => stopVoice();
+          setVoiceStatusText(
+            `${title} · ${label}`,
             voiceHeader && voiceHeader.startsWith('Sarvam')
               ? `🎙️ ${voiceHeader} (Indian Neural Voice)`
               : preferredLang === 'kn'
               ? '🎙️ ನೈಜ ಮಾನವ ಧ್ವನಿ (Neural Voice)'
-              : '🎙️ Natural Human Neural Voice';
+              : '🎙️ Natural Human Neural Voice'
+          );
           await currentAudio.play();
           return;
         } catch (err) {
@@ -2046,28 +2099,28 @@
     }
 
     function pauseOrResumeVoice() {
-      const btn = document.getElementById('voicePauseBtn');
       if (currentAudio) {
         if (!currentAudio.paused) {
           currentAudio.pause();
-          btn.textContent = 'Resume';
+          setPauseButtonsLabel('Resume', false);
         } else {
           currentAudio.play();
-          btn.textContent = 'Pause';
+          setPauseButtonsLabel('Pause', false);
         }
         return;
       }
       if (!('speechSynthesis' in window)) return;
       if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
         window.speechSynthesis.pause();
-        btn.textContent = 'Resume';
+        setPauseButtonsLabel('Resume', false);
       } else if (window.speechSynthesis.paused) {
         window.speechSynthesis.resume();
-        btn.textContent = 'Pause';
+        setPauseButtonsLabel('Pause', false);
       }
     }
 
     function stopVoice() {
+      voiceActive = false;
       if (ttsAbortController) {
         try { ttsAbortController.abort(); } catch {}
         ttsAbortController = null;
@@ -2081,7 +2134,7 @@
         currentAudioUrl = null;
       }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.getElementById('voiceBanner').classList.add('hidden');
+      syncVoiceUiLayout();
     }
 
     // ==================== HELPLINE VOICE SUPPORT (KANNADA PRIORITY) ====================
@@ -2496,6 +2549,7 @@
         modalHistoryPushed = true;
         pushAppHistory(currentTab, id, wizardStep);
       }
+      syncVoiceUiLayout();
       updateAiScreenContextUI();
     }
 
@@ -2573,6 +2627,7 @@
       activeGuidedStepIdx = 0;
       document.getElementById('schemeModal').classList.add('hidden');
       document.body.style.overflow = '';
+      syncVoiceUiLayout();
       updateAiScreenContextUI();
     }
 
@@ -2754,12 +2809,10 @@
 
     function toggleChatbot(forceOpen) {
       const drawer = document.getElementById('aiChatDrawer');
-      const fab = document.getElementById('aiChatToggleBtn');
       aiChatOpen = typeof forceOpen === 'boolean' ? forceOpen : !aiChatOpen;
 
       if (aiChatOpen) {
         drawer.classList.remove('hidden');
-        fab.classList.add('hidden');
         updateAiScreenContextUI();
         if (!aiChatInitialized) {
           aiChatInitialized = true;
@@ -2767,8 +2820,8 @@
         }
       } else {
         drawer.classList.add('hidden');
-        fab.classList.remove('hidden');
       }
+      syncVoiceUiLayout();
     }
 
     function openAssistantForModal() {
@@ -3380,6 +3433,8 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && activeModalSchemeId) closeSchemeModal();
       });
+      window.addEventListener('resize', syncVoiceUiLayout);
+      syncVoiceUiLayout();
     });
   </script>
 </body>
