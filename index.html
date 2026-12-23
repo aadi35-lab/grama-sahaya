@@ -327,10 +327,6 @@
         <button onclick="switchTab('home')" data-nav="home" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
         <button onclick="switchTab('explore')" data-nav="explore" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
         <button onclick="switchTab('eligibility')" data-nav="eligibility" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
-        <button onclick="switchTab('saved')" data-nav="saved" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition flex items-center gap-1.5">
-          <span data-i18n="navSaved">ಉಳಿಸಿದವು</span>
-          <span id="savedBadgeCount" class="bg-govSaffron text-gray-900 text-xs font-extrabold px-1.5 py-0.5 rounded-full">0</span>
-        </button>
         <button onclick="switchTab('help')" data-nav="help" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-4 border-transparent hover:bg-govNavyDark transition"></button>
       </div>
     </nav>
@@ -477,6 +473,12 @@
     <!-- ==================== VIEW: EXPLORE SCHEMES ==================== -->
     <section id="view-explore" class="view-section hidden">
       <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="mb-4">
+          <button type="button" onclick="goBackNavigation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-gray-300 hover:bg-govBlueSoft text-govNavy text-xs font-extrabold shadow-sm transition hc-card">
+            <span>←</span>
+            <span data-i18n="backBtn">ಹಿಂದೆ</span>
+          </button>
+        </div>
         <div class="bg-white border border-gray-200 rounded-lg p-5 mb-6 hc-card">
           <h2 class="text-2xl font-extrabold text-govNavy hc-text" data-i18n="exploreTitle">ಎಲ್ಲಾ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು</h2>
           <p class="text-sm text-gray-600 mt-1 hc-text" data-i18n="exploreSubtitle">ವರ್ಗ, ರಾಜ್ಯ/ಕೇಂದ್ರ ಅಥವಾ ಹೆಸರಿನ ಮೂಲಕ ಹುಡುಕಿ.</p>
@@ -538,6 +540,12 @@
     <!-- ==================== VIEW: ELIGIBILITY CHECKER ==================== -->
     <section id="view-eligibility" class="view-section hidden">
       <div class="max-w-3xl mx-auto px-4 py-10">
+        <div class="mb-4">
+          <button type="button" onclick="goBackNavigation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-gray-300 hover:bg-govBlueSoft text-govNavy text-xs font-extrabold shadow-sm transition hc-card">
+            <span>←</span>
+            <span data-i18n="backBtn">ಹಿಂದೆ</span>
+          </button>
+        </div>
         <div class="wizard-card p-6 sm:p-8 hc-card">
           <div class="flex items-center justify-between gap-4 border-b border-gray-200 pb-4 mb-6">
             <div>
@@ -573,38 +581,15 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW: SAVED / OFFLINE ==================== -->
-    <section id="view-saved" class="view-section hidden">
-      <div class="max-w-7xl mx-auto px-4 py-8">
-        <div class="flex flex-wrap items-center justify-between gap-4 bg-white border border-gray-200 rounded-lg p-5 mb-6 hc-card">
-          <div>
-            <h2 class="text-2xl font-extrabold text-govNavy hc-text" data-i18n="savedTitle">ಉಳಿಸಿದ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಯೋಜನೆಗಳು</h2>
-            <p class="text-sm text-gray-600 mt-1 hc-text" data-i18n="savedSubtitle">ನಿಮ್ಮ ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಯೋಜನೆಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿದಿರುತ್ತವೆ.</p>
-          </div>
-          <button
-            type="button"
-            onclick="clearAllSaved()"
-            class="px-4 py-2 rounded border border-red-600 text-red-700 hover:bg-red-50 text-xs font-bold"
-            data-i18n="clearSavedBtn"
-          >
-            ಎಲ್ಲವನ್ನೂ ತೆರವುಗೊಳಿಸಿ
-          </button>
-        </div>
-
-        <div id="savedSchemesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-        <div id="savedEmptyState" class="hidden text-center py-14 bg-white border border-dashed border-gray-300 rounded-lg hc-card">
-          <p class="text-gray-600 font-semibold hc-text" data-i18n="savedEmpty">ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಯೋಜನೆಯನ್ನು ಉಳಿಸಿಲ್ಲ.</p>
-          <button type="button" onclick="switchTab('explore')" class="mt-4 px-5 py-2.5 rounded bg-govNavy text-white font-bold text-sm" data-i18n="ctaExplore">
-            ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- ==================== VIEW: HELP & COMMUNITY ==================== -->
     <section id="view-help" class="view-section hidden">
       <div class="max-w-5xl mx-auto px-4 py-10">
+        <div class="mb-4">
+          <button type="button" onclick="goBackNavigation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-gray-300 hover:bg-govBlueSoft text-govNavy text-xs font-extrabold shadow-sm transition hc-card">
+            <span>←</span>
+            <span data-i18n="backBtn">ಹಿಂದೆ</span>
+          </button>
+        </div>
         <div class="bg-white border border-gray-200 border-t-4 border-t-govNavy rounded-lg p-6 sm:p-8 hc-card">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -708,12 +693,19 @@
   <div id="schemeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeSchemeModal()" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-6">
     <div class="bg-white rounded-lg shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden hc-card">
       <!-- Modal Header -->
-      <div class="bg-govNavy text-white px-5 py-4 flex items-start justify-between gap-4 no-print">
-        <div>
-          <span id="modalCategoryBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider bg-govSaffron text-gray-900 px-2 py-0.5 rounded"></span>
-          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold mt-1"></h3>
+      <div class="bg-govNavy text-white px-5 py-4 flex items-start justify-between gap-3 no-print">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <button type="button" onclick="closeSchemeModal()" class="mt-0.5 text-white hover:bg-white/20 rounded-full p-1.5 flex-shrink-0" aria-label="Back">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <span id="modalCategoryBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider bg-govSaffron text-gray-900 px-2 py-0.5 rounded"></span>
+            <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold mt-1"></h3>
+          </div>
         </div>
-        <button type="button" onclick="closeSchemeModal()" class="text-white hover:bg-white/20 rounded-full p-1.5" aria-label="Close modal">
+        <button type="button" onclick="closeSchemeModal()" class="text-white hover:bg-white/20 rounded-full p-1.5 flex-shrink-0" aria-label="Close modal">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -730,7 +722,6 @@
             </svg>
             <span data-i18n="listenBtn">ಕೇಳಿ</span>
           </button>
-          <button type="button" id="modalSaveBtn" class="px-4 py-2 rounded border border-govNavy text-govNavy hover:bg-govBlueSoft text-xs font-bold"></button>
           <button type="button" onclick="window.print()" class="px-4 py-2 rounded border border-gray-300 text-gray-800 hover:bg-gray-100 text-xs font-bold hc-card">
             <span data-i18n="printGuideBtn">ಮುದ್ರಿಸಿ</span>
           </button>
@@ -949,8 +940,9 @@
     let currentLang = 'kn'; // Kannada default
     let currentTab = 'home';
     let currentVoiceRate = 0.92;
-    let savedIds = JSON.parse(localStorage.getItem('grama_saved_schemes') || '[]');
     let wizardStep = 0;
+    let modalHistoryPushed = false;
+    let historyDepth = 0;
     let wizardAnswers = {
       residence: 'karnataka',
       age: '18-59',
@@ -998,8 +990,8 @@
         navHome: 'ಮುಖಪುಟ',
         navExplore: 'ಯೋಜನೆಗಳು',
         navEligibility: 'ಅರ್ಹತೆ ಪರಿಶೀಲಕ',
-        navSaved: 'ಉಳಿಸಿದವು',
         navHelp: 'ಸಹಾಯ',
+        backBtn: 'ಹಿಂದೆ',
         heroBadge: '43 ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು',
         heroTitle: 'ನಿಮಗೆ ಅರ್ಹವಾದ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಮತ್ತು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.',
         heroSubtitle: 'ಗ್ರಾಮೀಣ ನಾಗರಿಕರಿಗಾಗಿ ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಹಿಂದಿಯಲ್ಲಿ ಧ್ವನಿ ಮಾರ್ಗದರ್ಶನದೊಂದಿಗೆ ಅಧಿಕೃತ ಯೋಜನೆಗಳ ಮಾಹಿತಿ, ದಾಖಲೆಗಳ ಪಟ್ಟಿ ಮತ್ತು ಅರ್ಹತೆ ಪರಿಶೀಲನೆ.',
@@ -1023,8 +1015,6 @@
         listenBtn: 'ಕೇಳಿ',
         listenHelpAllBtn: 'ಸಹಾಯವಾಣಿ ಧ್ವನಿ ಕೇಳಿ (ಕನ್ನಡ)',
         listenNumbersBtn: 'ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ ಕೇಳಿ',
-        saveBtn: 'ಉಳಿಸಿ',
-        savedBtn: 'ಉಳಿಸಲಾಗಿದೆ ✓',
         detailsBtn: 'ವಿವರಗಳು & ಹಂತಗಳು',
         printGuideBtn: 'ಮುದ್ರಿಸಿ',
         officialPortalBtn: 'ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ↗',
@@ -1044,10 +1034,6 @@
         seeResultsBtn: 'ಫಲಿತಾಂಶ ನೋಡಿ',
         matchedTitle: 'ನಿಮಗೆ ಸೂಕ್ತವಾದ ಯೋಜನೆಗಳು',
         disclaimerText: 'ಸೂಚನೆ: ಇದು ಪ್ರಾಥಮಿಕ ಅರ್ಹತೆ ಪರಿಶೀಲನೆ ಮಾತ್ರ. ಅಂತಿಮ ಅರ್ಹತೆಗಾಗಿ ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.',
-        savedTitle: 'ಉಳಿಸಿದ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಯೋಜನೆಗಳು',
-        savedSubtitle: 'ನಿಮ್ಮ ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಯೋಜನೆಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿದಿರುತ್ತವೆ.',
-        clearSavedBtn: 'ಎಲ್ಲವನ್ನೂ ತೆರವುಗೊಳಿಸಿ',
-        savedEmpty: 'ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಯೋಜನೆಯನ್ನು ಉಳಿಸಿಲ್ಲ.',
         helpTitle: 'ಸಹಾಯ ಮತ್ತು ಸಮುದಾಯ ಮಾರ್ಗದರ್ಶನ',
         helpSubtitle: 'ನಾಗರಿಕ ಸೇವಾ ಕೇಂದ್ರಗಳು (Grama One / CSC) ಮತ್ತು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳು.',
         helpCscDesc: 'ನಿಮ್ಮ ಹತ್ತಿರದ ಗ್ರಾಮ ಒನ್ ಅಥವಾ ಸಾಮಾನ್ಯ ಸೇವಾ ಕೇಂದ್ರಕ್ಕೆ ಆಧಾರ್, ರೇಷನ್ ಕಾರ್ಡ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.',
@@ -1079,8 +1065,8 @@
         navHome: 'Home',
         navExplore: 'Explore Schemes',
         navEligibility: 'Eligibility Checker',
-        navSaved: 'Saved / Offline',
         navHelp: 'Help & Community',
+        backBtn: 'Back',
         heroBadge: '43 Verified Central & Karnataka Schemes',
         heroTitle: 'Easily discover and apply for government welfare schemes you deserve.',
         heroSubtitle: 'Official scheme information, required documents, and native voice guidance in Kannada, English, and Hindi for rural communities.',
@@ -1104,8 +1090,6 @@
         listenBtn: 'Listen',
         listenHelpAllBtn: 'Listen to Helpline Guide',
         listenNumbersBtn: 'Listen to Numbers',
-        saveBtn: 'Save Offline',
-        savedBtn: 'Saved ✓',
         detailsBtn: 'View Details & Steps',
         printGuideBtn: 'Print Guide',
         officialPortalBtn: 'Official Portal ↗',
@@ -1125,10 +1109,6 @@
         seeResultsBtn: 'Show Matching Schemes',
         matchedTitle: 'Schemes Matched For You',
         disclaimerText: 'Disclaimer: Preliminary match only. Please verify final eligibility on official portals before applying.',
-        savedTitle: 'Saved / Offline Schemes',
-        savedSubtitle: 'Your bookmarked schemes are stored locally on this device for quick access.',
-        clearSavedBtn: 'Clear All',
-        savedEmpty: 'You have not saved any schemes yet.',
         helpTitle: 'Help & Community Support',
         helpSubtitle: 'Citizen service centers (Grama One / CSC) and official portals.',
         helpCscDesc: 'Visit your nearest Grama One or CSC center with Aadhaar, Ration Card, and Bank Passbook for assisted application filing.',
@@ -1160,8 +1140,8 @@
         navHome: 'होम',
         navExplore: 'योजनाएं देखें',
         navEligibility: 'पात्रता जांच',
-        navSaved: 'सहेजी गई',
         navHelp: 'सहायता',
+        backBtn: 'पीछे',
         heroBadge: '43 सत्यापित केंद्र और कर्नाटक योजनाएं',
         heroTitle: 'अपने लिए उपयुक्त सरकारी कल्याण योजनाओं को आसानी से खोजें और आवेदन करें।',
         heroSubtitle: 'ग्रामीण नागरिकों के लिए कन्नड़, अंग्रेजी और हिंदी में ध्वनि मार्गदर्शन, आवश्यक दस्तावेज़ और पात्रता जांच।',
@@ -1185,8 +1165,6 @@
         listenBtn: 'सुनें',
         listenHelpAllBtn: 'हेल्पलाइन गाइड सुनें',
         listenNumbersBtn: 'हेल्पलाइन नंबर सुनें',
-        saveBtn: 'सहेजें',
-        savedBtn: 'सहेजा गया ✓',
         detailsBtn: 'विवरण और चरण',
         printGuideBtn: 'प्रिंट गाइड',
         officialPortalBtn: 'आधिकारिक पोर्टल ↗',
@@ -1206,10 +1184,6 @@
         seeResultsBtn: 'उपयुक्त योजनाएं देखें',
         matchedTitle: 'आपके लिए उपयुक्त योजनाएं',
         disclaimerText: 'अस्वीकरण: यह केवल प्रारंभिक मिलान है। आवेदन से पहले आधिकारिक पोर्टल पर अंतिम पात्रता सत्यापित करें।',
-        savedTitle: 'सहेजी गई / ऑफ़लाइन योजनाएं',
-        savedSubtitle: 'आपकी बुकमार्क की गई योजनाएं इस डिवाइस पर सुरक्षित रहती हैं।',
-        clearSavedBtn: 'सभी हटाएं',
-        savedEmpty: 'आपने अभी तक कोई योजना नहीं सहेजी है।',
         helpTitle: 'सहायता और समुदाय मार्गदर्शन',
         helpSubtitle: 'नागरिक सेवा केंद्र (Grama One / CSC) और आधिकारिक पोर्टल।',
         helpCscDesc: 'आधार, राशन कार्ड और बैंक पासबुक के साथ अपने नजदीकी ग्राम वन या CSC केंद्र पर जाकर आवेदन करें।',
@@ -2164,15 +2138,41 @@
       renderCategories();
       renderFeaturedSchemes();
       renderExploreSchemes();
-      renderSavedSchemes();
       renderWizard();
-      if (activeModalSchemeId) openSchemeModal(activeModalSchemeId);
+      if (activeModalSchemeId) openSchemeModal(activeModalSchemeId, { skipHistory: true });
       setVoiceGender(voiceGender);
       updateAiScreenContextUI();
     }
 
-    // ==================== NAVIGATION ====================
-    function switchTab(tab) {
+    // ==================== NAVIGATION & MOBILE BACK HISTORY ====================
+    function buildAppHash(tab, modalId, wizStep) {
+      if (modalId) return `#scheme=${encodeURIComponent(modalId)}`;
+      if (tab === 'eligibility') return `#eligibility-${wizStep + 1}`;
+      return `#${tab}`;
+    }
+
+    function pushAppHistory(tab, modalId, wizStep) {
+      const state = { tab, modal: modalId || null, wizardStep: wizStep || 0 };
+      const hash = buildAppHash(state.tab, state.modal, state.wizardStep);
+      history.pushState(state, '', hash);
+      historyDepth += 1;
+    }
+
+    function goBackNavigation() {
+      if (activeModalSchemeId) {
+        closeSchemeModal();
+        return;
+      }
+      if (historyDepth > 0) {
+        history.back();
+      } else {
+        switchTab('home');
+      }
+    }
+
+    function switchTab(tab, opts = {}) {
+      const { skipHistory = false } = opts;
+      const changed = currentTab !== tab;
       currentTab = tab;
       document.querySelectorAll('.view-section').forEach((sec) => sec.classList.add('hidden'));
       const targetView = document.getElementById(`view-${tab}`);
@@ -2188,8 +2188,10 @@
         }
       });
 
-      if (tab === 'saved') renderSavedSchemes();
       if (tab === 'explore') renderExploreSchemes();
+      if (!skipHistory && changed) {
+        pushAppHistory(tab, null, wizardStep);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       updateAiScreenContextUI();
     }
@@ -2201,7 +2203,6 @@
     }
 
     function createSchemeCardHTML(s) {
-      const isSaved = savedIds.includes(s.id);
       const t = I18N[currentLang];
       const levelText = s.level === 'central' ? t.levelCentral : t.levelKarnataka;
       const levelBadgeCls = s.level === 'central' ? 'bg-blue-100 text-blue-900' : 'bg-orange-100 text-orange-900';
@@ -2226,9 +2227,6 @@
             </button>
             <button type="button" onclick="speakSchemeById('${s.id}')" class="px-3 py-2 rounded border border-govNavy text-govNavy hover:bg-govBlueSoft text-xs font-bold transition" title="${t.listenBtn}">
               🔊 ${t.listenBtn}
-            </button>
-            <button type="button" onclick="toggleSaveScheme('${s.id}')" class="px-3 py-2 rounded border ${isSaved ? 'border-govGreen bg-govGreenSoft text-govGreen' : 'border-gray-300 text-gray-700 hover:bg-gray-100'} text-xs font-bold transition">
-              ${isSaved ? t.savedBtn : t.saveBtn}
             </button>
           </div>
         </article>
@@ -2347,46 +2345,7 @@
       updateAiScreenContextUI();
     }
 
-    // ==================== SAVE / OFFLINE (LOCALSTORAGE) ====================
-    function updateSavedBadge() {
-      document.getElementById('savedBadgeCount').textContent = savedIds.length;
-    }
-
-    function toggleSaveScheme(id) {
-      if (savedIds.includes(id)) {
-        savedIds = savedIds.filter((x) => x !== id);
-      } else {
-        savedIds.push(id);
-      }
-      localStorage.setItem('grama_saved_schemes', JSON.stringify(savedIds));
-      updateSavedBadge();
-      renderFeaturedSchemes();
-      renderExploreSchemes();
-      renderSavedSchemes();
-    }
-
-    function clearAllSaved() {
-      savedIds = [];
-      localStorage.setItem('grama_saved_schemes', '[]');
-      updateSavedBadge();
-      renderSavedSchemes();
-      renderFeaturedSchemes();
-      renderExploreSchemes();
-    }
-
-    function renderSavedSchemes() {
-      const grid = document.getElementById('savedSchemesGrid');
-      const empty = document.getElementById('savedEmptyState');
-      const list = SCHEMES.filter((s) => savedIds.includes(s.id));
-      if (list.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-      } else {
-        empty.classList.add('hidden');
-        grid.innerHTML = list.map(createSchemeCardHTML).join('');
-      }
-    }
-
+    // ==================== VOICE HELPERS ====================
     function speakSchemeById(id) {
       const s = SCHEMES.find((x) => x.id === id);
       if (!s) return;
@@ -2394,9 +2353,11 @@
     }
 
     // ==================== SCHEME DETAIL MODAL (NO CHECKBOXES + SAFE PORTAL LINKS IN STEPS) ====================
-    function openSchemeModal(id) {
+    function openSchemeModal(id, opts = {}) {
+      const { skipHistory = false } = opts;
       const s = SCHEMES.find((x) => x.id === id);
       if (!s) return;
+      const wasClosed = !activeModalSchemeId;
       activeModalSchemeId = id;
       activeGuidedStepIdx = 0;
 
@@ -2415,17 +2376,6 @@
       document.getElementById('modalOfficialLink').href = safePortalUrl;
       document.getElementById('modalOfficialLinkBottom').href = safePortalUrl;
       document.getElementById('modalOfficialLinkBottom').textContent = `🔒 ${portalHost} ↗`;
-
-      const modalSaveBtn = document.getElementById('modalSaveBtn');
-      const syncModalSaveBtn = () => {
-        const isSaved = savedIds.includes(s.id);
-        modalSaveBtn.textContent = isSaved ? t.savedBtn : t.saveBtn;
-      };
-      syncModalSaveBtn();
-      modalSaveBtn.onclick = () => {
-        toggleSaveScheme(s.id);
-        syncModalSaveBtn();
-      };
 
       document.getElementById('modalListenBtn').onclick = () =>
         speakText(
@@ -2459,6 +2409,10 @@
 
       document.getElementById('schemeModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      if (!skipHistory && wasClosed) {
+        modalHistoryPushed = true;
+        pushAppHistory(currentTab, id, wizardStep);
+      }
       updateAiScreenContextUI();
     }
 
@@ -2525,7 +2479,13 @@
       updateAiScreenContextUI();
     }
 
-    function closeSchemeModal() {
+    function closeSchemeModal(fromPopState = false) {
+      if (!fromPopState && modalHistoryPushed) {
+        modalHistoryPushed = false;
+        history.back();
+        return;
+      }
+      modalHistoryPushed = false;
       activeModalSchemeId = null;
       activeGuidedStepIdx = 0;
       document.getElementById('schemeModal').classList.add('hidden');
@@ -2599,11 +2559,17 @@
 
     function wizardNext() {
       wizardStep += 1;
+      pushAppHistory('eligibility', null, wizardStep);
       renderWizard();
     }
 
     function wizardPrev() {
-      if (wizardStep > 0) wizardStep -= 1;
+      if (wizardStep <= 0) return;
+      if (history.state && history.state.tab === 'eligibility' && history.state.wizardStep > 0 && historyDepth > 0) {
+        history.back();
+        return;
+      }
+      wizardStep -= 1;
       renderWizard();
     }
 
@@ -2665,9 +2631,6 @@
         const lvl = document.getElementById('levelFilterSelect').value || 'all';
         return { mode: 'explore', query: q, cat, lvl, countText: document.getElementById('exploreCountLabel').textContent };
       }
-      if (currentTab === 'saved') {
-        return { mode: 'saved', savedCount: savedIds.length };
-      }
       if (currentTab === 'help') {
         return { mode: 'help' };
       }
@@ -2698,9 +2661,6 @@
       } else if (ctx.mode === 'explore') {
         labelEl.textContent =
           lang === 'kn' ? `👁️ ಪರದೆ: ಎಲ್ಲಾ ಯೋಜನೆಗಳು (${ctx.countText})` : `👁️ Screen: Explore (${ctx.countText})`;
-      } else if (ctx.mode === 'saved') {
-        labelEl.textContent =
-          lang === 'kn' ? `👁️ ಪರದೆ: ಉಳಿಸಿದ ಯೋಜನೆಗಳು (${ctx.savedCount})` : `👁️ Screen: Saved (${ctx.savedCount})`;
       } else if (ctx.mode === 'help') {
         labelEl.textContent = lang === 'kn' ? '👁️ ಪರದೆ: ಸಹಾಯವಾಣಿ & CSC ಕೇಂದ್ರಗಳು' : '👁️ Screen: Help & Helplines';
       } else {
@@ -3153,11 +3113,67 @@
       rec.start();
     }
 
-    // ==================== INIT ====================
+    // ==================== INIT & POPSTATE ====================
+    function applyHistoryState(state) {
+      const targetTab = (state && state.tab) || 'home';
+      const targetWizardStep = (state && typeof state.wizardStep === 'number') ? state.wizardStep : 0;
+      const targetModal = (state && state.modal) || null;
+
+      if (wizardStep !== targetWizardStep) {
+        wizardStep = targetWizardStep;
+        renderWizard();
+      }
+      if (currentTab !== targetTab) {
+        switchTab(targetTab, { skipHistory: true });
+      }
+      if (targetModal) {
+        if (activeModalSchemeId !== targetModal) {
+          openSchemeModal(targetModal, { skipHistory: true });
+        }
+      } else if (activeModalSchemeId) {
+        closeSchemeModal(true);
+      }
+    }
+
+    window.addEventListener('popstate', (e) => {
+      if (historyDepth > 0) historyDepth -= 1;
+      if (e.state) {
+        applyHistoryState(e.state);
+        return;
+      }
+      // Fallback for manual hash navigation
+      const h = location.hash || '#home';
+      if (h.startsWith('#scheme=')) {
+        const id = decodeURIComponent(h.slice('#scheme='.length));
+        openSchemeModal(id, { skipHistory: true });
+      } else {
+        if (activeModalSchemeId) closeSchemeModal(true);
+        const tab = h.replace('#', '').split('-')[0] || 'home';
+        if (['home', 'explore', 'eligibility', 'help'].includes(tab)) {
+          switchTab(tab, { skipHistory: true });
+        } else {
+          switchTab('home', { skipHistory: true });
+        }
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
-      updateSavedBadge();
       switchLanguage('kn'); // Default Kannada
-      switchTab('home');
+      // Parse initial hash if user opened a deep link (e.g. #explore or #scheme=pm-kisan)
+      const h = location.hash || '';
+      if (h.startsWith('#scheme=')) {
+        const id = decodeURIComponent(h.slice('#scheme='.length));
+        switchTab('explore', { skipHistory: true });
+        history.replaceState({ tab: 'explore', modal: null, wizardStep: 0 }, '', '#explore');
+        openSchemeModal(id);
+      } else if (['#explore', '#eligibility', '#help'].includes(h)) {
+        const tab = h.slice(1);
+        switchTab(tab, { skipHistory: true });
+        history.replaceState({ tab, modal: null, wizardStep: 0 }, '', h);
+      } else {
+        switchTab('home', { skipHistory: true });
+        history.replaceState({ tab: 'home', modal: null, wizardStep: 0 }, '', '#home');
+      }
       setVoiceGender('female');
       checkNeuralTtsHealth();
       if ('speechSynthesis' in window) {
